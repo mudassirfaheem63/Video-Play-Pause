@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background: #1c2428;
+}
+
+
+/* =========================
+   BACKGROUND VIDEO
+========================= */
+
+.background-video {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 0;
+}
+
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+.overlay {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.58);
+
+    z-index: 1;
+}
+
+
+/* =========================
+   CENTER TITLE
+========================= */
+
+.content {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+
+    text-align: center;
+}
+
+.content h1 {
+    color: white;
+
+    font-size: clamp(45px, 5vw, 65px);
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   VIDEO CONTROLS
+========================= */
+
+.video-controls {
+    position: absolute;
+
+    left: 90px;
+    bottom: 20px;
+
+    width: 105px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+
+    background: white;
+
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    z-index: 3;
+}
+
+
+/* =========================
+   PLAY / PAUSE DIVS
+   (fixed size at all times, so the
+   layout never collapses/overflows)
+========================= */
+
+#playDiv,
+#pauseDiv {
+    width: 53px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   BLUE SECTION
+   (color only - sizing lives on the divs above)
+========================= */
+
+.blue-section {
+    background: #43a5e8;
+}
+
+
+/* =========================
+   PLAY / PAUSE BUTTONS
+========================= */
+
+.play-btn,
+.pause-btn {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: transparent;
+
+    color: #43a5e8;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    display: none; /* hidden by default */
+
+    align-items: center;
+    justify-content: center;
+}
+
+/* Only the div WITHOUT blue-section (the white side) shows its label.
+   The blue-section side stays blank - just the color indicator. */
+#playDiv:not(.blue-section) .play-btn,
+#pauseDiv:not(.blue-section) .pause-btn {
+    display: flex;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    .content h1 {
+        font-size: 42px;
+    }
+
+    .video-controls {
+        left: 30px;
+        bottom: 20px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .content h1 {
+        font-size: 32px;
+    }
+
+    .video-controls {
+        left: 20px;
+        bottom: 20px;
+
+        width: 100px;
+    }
+
+    #playDiv,
+    #pauseDiv {
+        width: 50px;
+    }
+}

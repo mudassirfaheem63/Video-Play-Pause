@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video Project</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="hero">
+
+        <!-- Background Video -->
+        <video class="background-video" controls autoplay muted loop>
+            <!-- Add your video here -->
+            
+            <source src="./backgroundVideo.mp4" type="video/mp4">
+           
+        </video>
+
+        <!-- Dark Overlay -->
+        <div class="overlay"></div>
+
+        <!-- Content -->
+        <div class="content">
+            <h1>Video Project</h1>
+        </div>
+
+      <div class="video-controls">
+
+    <div id="playDiv" class="blue-section">
+    <button class="play-btn" onclick="toggleMedia()">Play</button>
+</div>
+<div id="pauseDiv">
+    <button class="pause-btn" onclick="toggleMedia()">Pause</button>
+</div>
+
+     
+</div>
+
+    </section>
+<script src="app.js"></script>    
+</body>
+</html>
